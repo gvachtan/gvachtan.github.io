@@ -320,15 +320,16 @@ h3 {
   margin-top: 18px;
 }
 .project-links a,
-.earlier a,
+.timeline a,
 .plain a {
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }
 .project-links a:hover,
-.earlier a:hover,
+.timeline a:hover,
 .plain a:hover,
+.pub-title a:hover,
 .big-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .private {
@@ -387,24 +388,46 @@ h3 {
 .n-project { fill: #4f8f4a; }
 .n-partner { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
 
-/* Earlier */
+/* Publications */
 
-.earlier {
-  padding-top: 32px;
-}
-.earlier h3 {
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-}
-.earlier ul {
+.pubs {
+  max-width: 54em;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.earlier li span:not([aria-hidden]) {
-  display: block;
-  color: var(--muted);
+.pubs li {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
 }
+.pubs li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.pubs p { margin: 0; }
+
+.pub-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pub-title a { text-decoration: none; }
+.pub-title a:hover { color: var(--accent); }
+
+.pub-authors {
+  margin-top: 6px !important;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.pub-authors strong { color: var(--text); font-weight: 600; }
+
+.pub-venue {
+  margin-top: 2px !important;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.pub-summary { margin-top: 10px !important; }
 
 /* Experience and education */
 
@@ -533,7 +556,19 @@ h3 {
 
 @media (max-width: 480px) {
   .wrap { padding: 0 18px; }
-  .site-header nav a { margin-left: 14px; }
+  .site-header nav {
+    margin-left: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .site-header nav a { margin-left: 12px; font-size: 0.85rem; }
+  .site-header nav a:first-child { margin-left: 0; }
+}
+
+@media (max-width: 400px) {
+  .brand { display: none; }
+  .site-header nav { margin-left: 0; }
   .timeline li {
     grid-template-columns: 1fr;
     gap: 4px;
