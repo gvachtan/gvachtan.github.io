@@ -220,6 +220,47 @@ a { color: inherit; }
 
 .contact { margin-top: 96px; }
 
+/* Contact text on the left; the quote sits in the sky above the astronaut. */
+.contact .band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) 1fr;
+  column-gap: 48px;
+  align-items: center;
+}
+
+.band-quote {
+  align-self: start;
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
+}
+.band-quote blockquote { margin: 0; }
+.band-quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+.band-quote figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.band-quote figcaption::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: var(--rule);
+}
+.band-quote cite { font-style: normal; }
+
 .eyebrow {
   margin: 0 0 14px;
   color: var(--accent);
@@ -677,6 +718,17 @@ h3 {
     padding-bottom: 56px;
   }
   .contact { margin-top: 72px; }
+  .contact .band-inner { display: block; }
+  .band-quote {
+    position: absolute;
+    top: 26px;
+    right: 0;
+    left: 0;
+    padding: 0 18px;
+  }
+  .band-quote p { font-size: 1rem; }
+  .band-quote figcaption { margin-top: 6px; }
+  .band-quote figcaption::before { display: none; }
 
   .project {
     grid-template-columns: 1fr;
